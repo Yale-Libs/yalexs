@@ -797,7 +797,7 @@ def test_door_operation_actions_all_have_a_state() -> None:
 
 
 def test_keypad_doorbell_press():
-    """A Yale Smart Keypad 2 reports a ring against its paired lock."""
+    """Verify a Yale Smart Keypad 2 ring retains the paired lock ID and timestamp."""
     event = {
         "action": "lock_accessory_button_press",
         "deviceID": "test-lock",
