@@ -22,6 +22,7 @@ from yalexs.activity import (
     ACTION_HOMEKEY_UNLOCK,
     ACTION_LINKED_LOCK,
     ACTION_LINKED_UNLOCK,
+    ACTION_LOCK_ACCESSORY_BUTTON_PRESS,
     ACTION_LOCK_AUTO_LOCK,
     ACTION_LOCK_BLE_LOCK,
     ACTION_LOCK_BLE_UNLATCH,
@@ -108,6 +109,7 @@ class TestActivity(unittest.TestCase):
                 ACTION_DOORBELL_BUTTON_PUSHED,
                 ACTION_DOORBELL_CALL_MISSED,
                 ACTION_DOORBELL_CALL_HANGUP,
+                ACTION_LOCK_ACCESSORY_BUTTON_PRESS,
                 ACTION_LOCK_DOORBELL_BUTTON_PUSHED,
             ],
         )
@@ -792,3 +794,18 @@ def test_door_operation_actions_all_have_a_state() -> None:
 
     for action in ACTIVITY_ACTIONS_DOOR_OPERATION:
         assert ACTION_TO_CLASS[action] is DoorOperationActivity
+
+
+def test_keypad_doorbell_press():
+    """Verify a Yale Smart Keypad 2 ring retains the paired lock ID and timestamp."""
+    event = {
+        "action": "lock_accessory_button_press",
+        "deviceID": "test-lock",
+        "deviceType": "lock",
+        "id": "test-event",
+        "timestamp": 1691249378000,
+    }
+    activity = ACTION_TO_CLASS[event["action"]](SOURCE_LOG, event)
+    assert isinstance(activity, DoorbellDingActivity)
+    assert activity.device_id == "test-lock"
+    assert activity.activity_start_time.timestamp() == 1691249378.0
